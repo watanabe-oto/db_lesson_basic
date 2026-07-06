@@ -6,13 +6,13 @@ CREATE TABLE departments (
     updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- 今後はこのデータベースを使います
+-- /*今後はこのデータベースを使います*/
 USE db_lesson_new;
 
--- Q2
+-- /*Q2*/
 ALTER TABLE people ADD department_id INT UNSIGNED NULL AFTER email;
 
-Q3
+/*Q3*/
 INSERT INTO departments (name) VALUES 
 ('営業'),
 ('開発'),
@@ -53,38 +53,38 @@ INSERT INTO reports (person_id, content) VALUES
 (9, '来期の採用計画についての書類作成と、面接の調整を行いました。'),
 (10, '社内PCのセットアップと、セキュリティソフトの更新をしました。');
 
-Q4
+/*Q4*/
 
 mysql> SELECT * FROM people;
 
 department_id が NULL になっている不完全なデータを「営業（1）」に更新する
 UPDATE people SET department_id = 1 WHERE department_id IS NULL;
 
-Q5
+/*Q5*/
 SELECT name, age 
 FROM people 
 WHERE gender = 1 
 ORDER BY age DESC;
 
-Q6
+/*Q6*/
 このSQL文は、fromのpeopleテーブルの中から、whereのdepartment_idというカラムの値が 1 であるレコード（データ）だけを絞り込み、それらのレコードの selectのname・email・age という3つのカラムのデータを取得して、最後に作成日時order byの（created_at カラム）が古い順に並べ替えて表示したい、という命令です。
 
-Q7
+/*Q7*/
 SELECT name 
 FROM people 
 WHERE (age BETWEEN 20 AND 29 AND gender = 2)
    OR (age BETWEEN 40 AND 49 AND gender = 1);
 
-Q8
+/*Q8*/
 SELECT * FROM people WHERE department_id = 1 ORDER BY age ASC;
 
-Q9
+/*Q9*/
 SELECT AVG(age) AS average_age FROM people WHERE department_id = 2 AND gender = 2;
 
-Q10
+/*Q10*/
 SELECT p.name, d.name, r.content　FROM people p JOIN departments d USING (department_id) JOIN reports r USING (person_id);
 
-Q11
+/*Q11*/
 SELECT p.name FROM people p LEFT JOIN reports r USING (person_id) WHERE r.person_id IS NULL;
 
-https://github.com/watanabe-oto/Git123/pull/4
+/*https://github.com/watanabe-oto/Git123/pull/4*/
