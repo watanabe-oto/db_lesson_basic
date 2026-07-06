@@ -57,7 +57,7 @@ INSERT INTO reports (person_id, content) VALUES
 
 mysql> SELECT * FROM people;
 
-department_id が NULL になっている不完全なデータを「営業（1）」に更新する
+/*department_id が NULL になっている不完全なデータを「営業（1）」に更新する*/
 UPDATE people SET department_id = 1 WHERE department_id IS NULL;
 
 /*Q5*/
@@ -67,7 +67,7 @@ WHERE gender = 1
 ORDER BY age DESC;
 
 /*Q6*/
-このSQL文は、fromのpeopleテーブルの中から、whereのdepartment_idというカラムの値が 1 であるレコード（データ）だけを絞り込み、それらのレコードの selectのname・email・age という3つのカラムのデータを取得して、最後に作成日時order byの（created_at カラム）が古い順に並べ替えて表示したい、という命令です。
+/*このSQL文は、fromのpeopleテーブルの中から、whereのdepartment_idというカラムの値が 1 であるレコード（データ）だけを絞り込み、それらのレコードの selectのname・email・age という3つのカラムのデータを取得して、最後に作成日時order byの（created_at カラム）が古い順に並べ替えて表示したい、という命令です。*/
 
 /*Q7*/
 SELECT name 
@@ -82,7 +82,7 @@ SELECT * FROM people WHERE department_id = 1 ORDER BY age ASC;
 SELECT AVG(age) AS average_age FROM people WHERE department_id = 2 AND gender = 2;
 
 /*Q10*/
-SELECT p.name, d.name, r.content　FROM people p JOIN departments d USING (department_id) JOIN reports r USING (person_id);
+SELECT p.name, d.name, r.content FROM people p JOIN departments d USING (department_id) JOIN reports r USING (person_id);
 
 /*Q11*/
 SELECT p.name FROM people p LEFT JOIN reports r USING (person_id) WHERE r.person_id IS NULL;
